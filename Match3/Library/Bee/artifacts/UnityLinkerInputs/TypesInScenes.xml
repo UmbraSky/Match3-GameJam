@@ -4,6 +4,7 @@
 		<type fullname="bobcharacter" preserve="nothing"/>
 		<type fullname="ButtonHoverEffect" preserve="nothing"/>
 		<type fullname="Item" preserve="nothing"/>
+		<type fullname="MainMenuManager" preserve="nothing"/>
 		<type fullname="OptionsManager" preserve="nothing"/>
 		<type fullname="PauseManager" preserve="nothing"/>
 		<type fullname="Row" preserve="nothing"/>
@@ -121,6 +122,7 @@
 		<type fullname="UnityEngine.CanvasRenderer" preserve="nothing"/>
 		<type fullname="UnityEngine.Component" preserve="nothing"/>
 		<type fullname="UnityEngine.ComputeShader" preserve="nothing"/>
+		<type fullname="UnityEngine.Cubemap" preserve="nothing"/>
 		<type fullname="UnityEngine.Font" preserve="nothing"/>
 		<type fullname="UnityEngine.GameObject" preserve="nothing"/>
 		<type fullname="UnityEngine.LightmapSettings" preserve="nothing"/>

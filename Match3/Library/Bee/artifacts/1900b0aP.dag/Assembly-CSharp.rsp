@@ -383,6 +383,7 @@
 "Assets/Scripts/ButtonHoverEffect.cs"
 "Assets/Scripts/Item.cs"
 "Assets/Scripts/ItemDatabase.cs"
+"Assets/Scripts/MainMenuManager.cs"
 "Assets/Scripts/OptionsManager.cs"
 "Assets/Scripts/PauseManager.cs"
 "Assets/Scripts/Row.cs"

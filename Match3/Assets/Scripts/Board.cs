@@ -25,6 +25,15 @@ public sealed class Board : MonoBehaviour
 
     private bool _isSwapping;
 
+    [SerializeField] private GameObject highlightPrefab;
+
+    private enum PowerupMode { None, Explode, Cross }
+    private PowerupMode _powerupMode = PowerupMode.None;
+
+    private List<GameObject> _highlights = new List<GameObject>();
+
+    public bool IsPowerupActive => _powerupMode != PowerupMode.None;
+
     private void Start()
     {
         Tiles = new Tile[rows.Max(row => row.tiles.Length), rows.Length];
@@ -44,13 +53,54 @@ public sealed class Board : MonoBehaviour
 
     }
 
-    private void Update()
+    private async Task Update()
     {
-        if (!Input.GetKeyDown(KeyCode.A)) return;
-
-        foreach (var connectedTile in Tiles[0, 0].GetConnectedTiles())
+        if (Input.GetKeyDown(KeyCode.Z))
         {
-            connectedTile.icon.transform.DOScale(1.25f, TweenDuration).Play();
+            Debug.Log("Z pressed");
+            _powerupMode = PowerupMode.Explode;
+        }
+
+        if (Input.GetKeyDown(KeyCode.X))
+        {
+            Debug.Log("X pressed");
+            _powerupMode = PowerupMode.Cross;
+        }
+
+        if (_powerupMode != PowerupMode.None && !_isSwapping)
+        {
+            var tile = GetTileUnderMouse();
+            Debug.Log(GetTileUnderMouse());
+
+            if (tile != null)
+            {
+                if (_powerupMode == PowerupMode.Explode)
+                    ShowExplosionPreview(tile);
+
+                else if (_powerupMode == PowerupMode.Cross)
+                    ShowCrossPreview(tile);
+
+                if (Input.GetMouseButtonDown(0))
+                {
+                    ClearHighlights();
+
+                    if (_powerupMode == PowerupMode.Explode)
+                        await Explode3x3(tile);
+
+                    else if (_powerupMode == PowerupMode.Cross)
+                        await ClearCross(tile);
+
+                    _powerupMode = PowerupMode.None;
+                } else if (Input.GetMouseButtonDown(1))
+                {
+                    ClearHighlights();
+                    _powerupMode = PowerupMode.None;
+                }
+            }
+        }
+        else
+        {
+            ClearHighlights();
         }
     }
 
@@ -106,8 +156,8 @@ public sealed class Board : MonoBehaviour
 
         var sequence = DOTween.Sequence();
 
-        sequence.Join(icon1Transform.DOMove(icon2Transform.position, TweenDuration))
-                .Join(icon2Transform.DOMove(icon1Transform.position, TweenDuration));
+        sequence.Join(icon1Transform.DOMove(icon2Transform.position, TweenDuration)).SetUpdate(true)
+                .Join(icon2Transform.DOMove(icon1Transform.position, TweenDuration)).SetUpdate(true);
 
         await sequence.Play().AsyncWaitForCompletion();
 
@@ -160,7 +210,7 @@ public sealed class Board : MonoBehaviour
                 var deflateSequence = DOTween.Sequence();
                 foreach (var connectedTile in connectedTiles)
                 {
-                    deflateSequence.Join(connectedTile.icon.transform.DOScale(Vector3.zero, TweenDuration));
+                    deflateSequence.Join(connectedTile.icon.transform.DOScale(Vector3.zero, TweenDuration)).SetUpdate(true);
                 }
                 await deflateSequence.Play().AsyncWaitForCompletion();
 
@@ -214,6 +264,7 @@ public sealed class Board : MonoBehaviour
                     await icon.transform
                         .DOMove(endPos, TweenDuration)
                         .SetEase(Ease.InOutQuad)
+                        .SetUpdate(true)
                         .AsyncWaitForCompletion();
                 }
             }
@@ -323,4 +374,147 @@ public sealed class Board : MonoBehaviour
             await ShuffleBoard();
     }
     
+    private void ClearHighlights()
+    {
+        foreach (var h in _highlights)
+            Destroy(h);
+
+        _highlights.Clear();
+    }
+
+    private Tile GetTileUnderMouse()
+    {
+        Vector2 mousePos = Input.mousePosition;
+
+        foreach (var tile in Tiles)
+        {
+            if (tile == null) continue;
+
+            RectTransform rect = tile.GetComponent<RectTransform>();
+
+            if (RectTransformUtility.RectangleContainsScreenPoint(
+                rect,
+                mousePos,
+                Camera.main))
+            {
+                return tile;
+            }
+        }
+
+        return null;
+    }
+
+    private void ShowExplosionPreview(Tile center)
+    {
+        ClearHighlights();
+
+        for (int dx = -1; dx <= 1; dx++)
+        {
+            for (int dy = -1; dy <= 1; dy++)
+            {
+                int x = center.x + dx;
+                int y = center.y + dy;
+
+                if (x >= 0 && x < Width && y >= 0 && y < Height)
+                {
+                    var tile = Tiles[x, y];
+                    var h = Instantiate(highlightPrefab, tile.transform);
+                    h.transform.localPosition = Vector3.zero;
+                    _highlights.Add(h);
+                }
+            }
+        }
+    }
+
+    private void ShowCrossPreview(Tile center)
+    {
+        ClearHighlights();
+
+        for (int x = 0; x < Width; x++)
+        {
+            var tile = Tiles[x, center.y];
+            var h = Instantiate(highlightPrefab, tile.transform);
+            h.transform.localPosition = Vector3.zero;
+            _highlights.Add(h);
+        }
+
+        for (int y = 0; y < Height; y++)
+        {
+            var tile = Tiles[center.x, y];
+            var h = Instantiate(highlightPrefab, tile.transform);
+            h.transform.localPosition = Vector3.zero;
+            _highlights.Add(h);
+        }
+    }
+
+    private async Task PopTiles(List<Tile> tiles)
+    {
+        if (tiles.Count == 0) return;
+
+        var unique = tiles.Distinct().ToList();
+
+        var seq = DOTween.Sequence();
+
+        foreach (var t in unique)
+        {
+            seq.Join(t.icon.transform
+                .DOScale(Vector3.zero, TweenDuration)
+                .SetUpdate(true));
+        }
+
+        await seq.Play().AsyncWaitForCompletion();
+
+        foreach (var t in unique)
+            t.Item = null;
+
+        await CollapseColumns();
+        await RefillBoard();
+
+        if (CanPop())
+            await Pop();
+    }
+
+    private async Task Explode3x3(Tile center)
+    {
+        var list = new List<Tile>();
+
+        for (int dx = -1; dx <= 1; dx++)
+        {
+            for (int dy = -1; dy <= 1; dy++)
+            {
+                int x = center.x + dx;
+                int y = center.y + dy;
+
+                if (x >= 0 && x < Width && y >= 0 && y < Height)
+                {
+                    var t = Tiles[x, y];
+                    if (t.Item != null)
+                        list.Add(t);
+                }
+            }
+        }
+
+        await PopTiles(list);
+    }
+
+    private async Task ClearCross(Tile center)
+    {
+        var list = new List<Tile>();
+
+        for (int x = 0; x < Width; x++)
+        {
+            var t = Tiles[x, center.y];
+            if (t.Item != null)
+                list.Add(t);
+        }
+
+        for (int y = 0; y < Height; y++)
+        {
+            var t = Tiles[center.x, y];
+            if (t.Item != null)
+                list.Add(t);
+        }
+
+        await PopTiles(list);
+    }
 }

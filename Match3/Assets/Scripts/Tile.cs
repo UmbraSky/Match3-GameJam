@@ -41,7 +41,14 @@ public class Tile : MonoBehaviour
         }
     }
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    private void Start() => button.onClick.AddListener(() => Board.Instance.Select(this));
+    private void Start()
+{
+    button.onClick.AddListener(() =>
+    {
+        if (Board.Instance.IsPowerupActive) return;
+        Board.Instance.Select(this);
+    });
+}
 
     // Update is called once per frame
     void Update()

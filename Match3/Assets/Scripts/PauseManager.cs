@@ -66,6 +66,7 @@ public class PauseManager : MonoBehaviour
     public void LoadMainMenu()
     {
         Time.timeScale = 1f;
+        HighScoreManager.Instance.AddScore(NameInput.PlayerName, ScoreCounter.Instance.Score);
         SceneManager.LoadScene("MainMenu");
     }
 }

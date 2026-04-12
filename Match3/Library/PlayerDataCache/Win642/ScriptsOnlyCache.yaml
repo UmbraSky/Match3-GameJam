@@ -5,6 +5,8 @@ ScriptsOnlyBuild:
     Assembly-CSharp.dll:
     - Board
     - ButtonHoverEffect
+    - Item
+    - MainMenuManager
     - OptionsManager
     - PauseManager
     - Row
@@ -273,44 +275,26 @@ ScriptsOnlyBuild:
     - UnityEngine.UI.Toggle/ToggleEvent
   methodsToPreserve:
   - assembly: Assembly-CSharp
-    fullTypeName: PauseManager
-    methodName: TogglePause
+    fullTypeName: MainMenuManager
+    methodName: StartGame
   - assembly: Assembly-CSharp
-    fullTypeName: UIAudioManager
-    methodName: PlayClick
-  - assembly: Assembly-CSharp
-    fullTypeName: PauseManager
-    methodName: TogglePause
-  - assembly: Assembly-CSharp
-    fullTypeName: UIAudioManager
-    methodName: PlayClick
-  - assembly: Assembly-CSharp
-    fullTypeName: PauseManager
+    fullTypeName: MainMenuManager
     methodName: CloseOptions
   - assembly: Assembly-CSharp
-    fullTypeName: UIAudioManager
-    methodName: PlayClick
+    fullTypeName: MainMenuManager
+    methodName: QuitGame
   - assembly: Assembly-CSharp
     fullTypeName: OptionsManager
-    methodName: SetMusicVolume
+    methodName: SetSFXVolume
   - assembly: Assembly-CSharp
     fullTypeName: OptionsManager
     methodName: SetFullscreen
   - assembly: Assembly-CSharp
-    fullTypeName: PauseManager
+    fullTypeName: MainMenuManager
     methodName: OpenOptions
   - assembly: Assembly-CSharp
-    fullTypeName: UIAudioManager
-    methodName: PlayClick
-  - assembly: Assembly-CSharp
-    fullTypeName: PauseManager
-    methodName: LoadMainMenu
-  - assembly: Assembly-CSharp
-    fullTypeName: UIAudioManager
-    methodName: PlayClick
-  - assembly: Assembly-CSharp
     fullTypeName: OptionsManager
-    methodName: SetSFXVolume
+    methodName: SetMusicVolume
   - assembly: Unity.RenderPipelines.Core.Runtime
     fullTypeName: UnityEngine.Rendering.UI.DebugUIHandlerButton
     methodName: OnAction
@@ -353,8 +337,148 @@ ScriptsOnlyBuild:
   - assembly: Unity.RenderPipelines.Core.Runtime
     fullTypeName: UnityEngine.Rendering.UI.DebugUIHandlerPanel
     methodName: ResetDebugManager
+  - assembly: Assembly-CSharp
+    fullTypeName: PauseManager
+    methodName: TogglePause
+  - assembly: Assembly-CSharp
+    fullTypeName: UIAudioManager
+    methodName: PlayClick
+  - assembly: Assembly-CSharp
+    fullTypeName: PauseManager
+    methodName: TogglePause
+  - assembly: Assembly-CSharp
+    fullTypeName: UIAudioManager
+    methodName: PlayClick
+  - assembly: Assembly-CSharp
+    fullTypeName: PauseManager
+    methodName: CloseOptions
+  - assembly: Assembly-CSharp
+    fullTypeName: UIAudioManager
+    methodName: PlayClick
+  - assembly: Assembly-CSharp
+    fullTypeName: OptionsManager
+    methodName: SetMusicVolume
+  - assembly: Assembly-CSharp
+    fullTypeName: OptionsManager
+    methodName: SetFullscreen
+  - assembly: Assembly-CSharp
+    fullTypeName: PauseManager
+    methodName: OpenOptions
+  - assembly: Assembly-CSharp
+    fullTypeName: UIAudioManager
+    methodName: PlayClick
+  - assembly: Assembly-CSharp
+    fullTypeName: PauseManager
+    methodName: LoadMainMenu
+  - assembly: Assembly-CSharp
+    fullTypeName: UIAudioManager
+    methodName: PlayClick
+  - assembly: Assembly-CSharp
+    fullTypeName: OptionsManager
+    methodName: SetSFXVolume
   sceneClasses:
-    Assets/Scenes/SampleScene.unity:
+    Assets/Scenes/GameScene.unity:
+    - Class: 1
+      Script: {instanceID: 0}
+    - Class: 4
+      Script: {instanceID: 0}
+    - Class: 20
+      Script: {instanceID: 0}
+    - Class: 21
+      Script: {instanceID: 0}
+    - Class: 28
+      Script: {instanceID: 0}
+    - Class: 48
+      Script: {instanceID: 0}
+    - Class: 81
+      Script: {instanceID: 0}
+    - Class: 82
+      Script: {instanceID: 0}
+    - Class: 83
+      Script: {instanceID: 0}
+    - Class: 84
+      Script: {instanceID: 0}
+    - Class: 104
+      Script: {instanceID: 0}
+    - Class: 114
+      Script: {fileID: 11500000, guid: af4d1d5adfb3f7e499f9143909223ad9, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: cdf450140a479c840967850b54ac4624, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: e06841963376aad439641af9e4edfc6d, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: c525513bab61cdd458f923a1b51663ca, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 87dc9156583e3f943b27a08c0c448a49, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: e5b4b377df1bf9c459b3b8b7c88e166f, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: e6758fcb02536ff418382af487c13b7f, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 6cb998f2418452148bd04b7f76b1bdb3, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 39fa3d8997a24136984ca6e2c99902bc, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: fc1515ab76e54f068e2f2207940fab32, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 01614664b831546d2ae94a42149d80ac, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 86710e43de46f6f4bac7c8e50813a599, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 9085046f02f69544eb97fd06b6048fe2, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 016b3b6d0d0b56b46bfce23034da45dd, type: 3}
+    - Class: 115
+      Script: {instanceID: 0}
+    - Class: 128
+      Script: {instanceID: 0}
+    - Class: 157
+      Script: {instanceID: 0}
+    - Class: 196
+      Script: {instanceID: 0}
+    - Class: 213
+      Script: {instanceID: 0}
+    - Class: 222
+      Script: {instanceID: 0}
+    - Class: 223
+      Script: {instanceID: 0}
+    - Class: 224
+      Script: {instanceID: 0}
+    - Class: 225
+      Script: {instanceID: 0}
+    - Class: 328
+      Script: {instanceID: 0}
+    - Class: 329
+      Script: {instanceID: 0}
+    Assets/Scenes/MainMenu.unity:
     - Class: 1
       Script: {instanceID: 0}
     - Class: 4
@@ -375,12 +499,10 @@ ScriptsOnlyBuild:
       Script: {instanceID: 0}
     - Class: 83
       Script: {instanceID: 0}
-    - Class: 84
+    - Class: 89
       Script: {instanceID: 0}
     - Class: 104
       Script: {instanceID: 0}
-    - Class: 114
-      Script: {fileID: 11500000, guid: af4d1d5adfb3f7e499f9143909223ad9, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: cdf450140a479c840967850b54ac4624, type: 3}
     - Class: 114
@@ -388,13 +510,9 @@ ScriptsOnlyBuild:
     - Class: 114
       Script: {fileID: 11500000, guid: 787245d543b862a478ebb557af70a292, type: 3}
     - Class: 114
+      Script: {fileID: 11500000, guid: 270a509d6f5631d4bb246c8730e2ee3c, type: 3}
+    - Class: 114
       Script: {fileID: 11500000, guid: e06841963376aad439641af9e4edfc6d, type: 3}
-    - Class: 114
-      Script: {fileID: 11500000, guid: c525513bab61cdd458f923a1b51663ca, type: 3}
-    - Class: 114
-      Script: {fileID: 11500000, guid: 87dc9156583e3f943b27a08c0c448a49, type: 3}
-    - Class: 114
-      Script: {fileID: 11500000, guid: e5b4b377df1bf9c459b3b8b7c88e166f, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
     - Class: 114
@@ -403,8 +521,6 @@ ScriptsOnlyBuild:
       Script: {fileID: 11500000, guid: ab2114bdc8544297b417dfefe9f1e410, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-    - Class: 114
-      Script: {fileID: 11500000, guid: e6758fcb02536ff418382af487c13b7f, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 6cb998f2418452148bd04b7f76b1bdb3, type: 3}
     - Class: 114
@@ -484,11 +600,7 @@ ScriptsOnlyBuild:
     - Class: 114
       Script: {fileID: 11500000, guid: e4786b5477cac0a42855b21fdaa2242f, type: 3}
     - Class: 114
-      Script: {fileID: 11500000, guid: 073797afb82c5a1438f328866b10b3f0, type: 3}
-    - Class: 114
       Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
-    - Class: 114
-      Script: {fileID: 11500000, guid: 86710e43de46f6f4bac7c8e50813a599, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
     - Class: 114
@@ -508,8 +620,6 @@ ScriptsOnlyBuild:
     - Class: 114
       Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
     - Class: 114
-      Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
-    - Class: 114
       Script: {fileID: 11500000, guid: 1aa08ab6e0800fa44ae55d278d1423e3, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 2a4db7a114972834c8e4117be1d82ba3, type: 3}
@@ -521,8 +631,6 @@ ScriptsOnlyBuild:
       Script: {fileID: 11500000, guid: 9085046f02f69544eb97fd06b6048fe2, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 59f8146938fff824cb5fd77236b75775, type: 3}
-    - Class: 114
-      Script: {fileID: 11500000, guid: 016b3b6d0d0b56b46bfce23034da45dd, type: 3}
     - Class: 115
       Script: {instanceID: 0}
     - Class: 128
@@ -538,12 +646,6 @@ ScriptsOnlyBuild:
     - Class: 223
       Script: {instanceID: 0}
     - Class: 224
-      Script: {instanceID: 0}
-    - Class: 225
-      Script: {instanceID: 0}
-    - Class: 328
-      Script: {instanceID: 0}
-    - Class: 329
       Script: {instanceID: 0}
   scriptHashData:
   - hash:
@@ -2138,7 +2240,7 @@ ScriptsOnlyBuild:
     className: DebugUIHandlerContainer
   - hash:
       serializedVersion: 2
-      Hash: d4286457c127a4e3c50cdae2e3c24016
+      Hash: 5d11d2bf18549a1e4fbcff4abd6b4306
     assemblyName: Assembly-CSharp
     namespaceName: 
     className: Board
@@ -2310,8 +2412,15 @@ ScriptsOnlyBuild:
     assemblyName: Assembly-CSharp
     namespaceName: 
     className: UIAudioManager
+  - hash:
+      serializedVersion: 2
+      Hash: 04d1ae393b7094e03233e2acf53e1010
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: MainMenuManager
   platform: 19
   scenePathNames:
-  - Assets/Scenes/SampleScene.unity
+  - Assets/Scenes/MainMenu.unity
+  - Assets/Scenes/GameScene.unity
   nativeClasses: 
-  playerPath: C:/Users/ryans/Match3/Builds/Match3.exe
+  playerPath: C:/Users/ryans/Match3-GameJam/Match3/Builds/Emotive.exe

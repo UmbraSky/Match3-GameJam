@@ -7,16 +7,12 @@ public class OptionsManager : MonoBehaviour
     public Slider musicSlider;
     public Slider sfxSlider;
 
-    public AudioSource musicSource;
-    private AudioSource sfxSource;
-
     private void Start()
     {
         fullscreenToggle.isOn = Screen.fullScreen;
 
-        musicSlider.value = musicSource.volume;        
-        sfxSource = UIAudioManager.Instance.sfxSource;
-        sfxSlider.value = sfxSource.volume;
+        musicSlider.value = PlayerPrefs.GetFloat(SaveKeys.MUSIC_VOLUME, 1f);
+        sfxSlider.value = PlayerPrefs.GetFloat(SaveKeys.SFX_VOLUME, 1f);
     }
 
     public void SetFullscreen(bool isFullscreen)
@@ -34,12 +30,13 @@ public class OptionsManager : MonoBehaviour
 
     public void SetMusicVolume(float volume)
     {
-        musicSource.volume = volume;
+        AudioManager.Instance.SetMusicVolume(volume);
+        PlayerPrefs.SetFloat(SaveKeys.MUSIC_VOLUME, volume);
     }
 
     public void SetSFXVolume(float volume)
     {
-        Debug.Log("SFX Volume: " + volume);
-        sfxSource.volume = volume;
+        AudioManager.Instance.SetSFXVolume(volume);
+        PlayerPrefs.SetFloat(SaveKeys.SFX_VOLUME, volume);
     }
 }
