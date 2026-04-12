@@ -20,7 +20,6 @@ public class HighScoreManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
-
         Load();
     }
 
@@ -44,10 +43,19 @@ public class HighScoreManager : MonoBehaviour
 
     public void Load()
     {
-        if (!PlayerPrefs.HasKey(KEY)) return;
+        if (!PlayerPrefs.HasKey(KEY))
+        {
+            scores = new List<HighScoreEntry>();
+            return;
+        }
 
         string json = PlayerPrefs.GetString(KEY);
-        scores = JsonUtility.FromJson<Wrapper>(json).scores;
+        var wrapper = JsonUtility.FromJson<Wrapper>(json);
+
+        if (wrapper != null && wrapper.scores != null)
+            scores = wrapper.scores;
+        else
+            scores = new List<HighScoreEntry>();
     }
 
     [System.Serializable]

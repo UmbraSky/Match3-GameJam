@@ -19,6 +19,12 @@ public class HighScoreUI : MonoBehaviour
 
     private void Refresh()
     {
+        if (HighScoreManager.Instance == null)
+        {
+            Debug.LogError("HighScoreManager missing!");
+            return;
+        }
+
         var scores = HighScoreManager.Instance.scores;
 
         for (int i = 0; i < scoreTexts.Length; i++)

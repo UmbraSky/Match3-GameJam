@@ -16,7 +16,10 @@ public class PauseManager : MonoBehaviour
         canvasGroup = pauseMenu.GetComponent<CanvasGroup>();
 
         pauseMenu.SetActive(false);
-        canvasGroup.alpha = 0f; // 🔥 ensure correct start
+        canvasGroup.alpha = 0f;
+        Debug.Log(HighScoreManager.Instance);
+        Debug.Log(ScoreCounter.Instance);
+        Debug.Log(NameInput.PlayerName);
     }
 
     private void Update()
@@ -65,8 +68,18 @@ public class PauseManager : MonoBehaviour
 
     public void LoadMainMenu()
     {
+        EnsureHighScoreManager();
         Time.timeScale = 1f;
         HighScoreManager.Instance.AddScore(NameInput.PlayerName, ScoreCounter.Instance.Score);
         SceneManager.LoadScene("MainMenu");
+    }
+
+    void EnsureHighScoreManager()
+    {
+        if (HighScoreManager.Instance == null)
+        {
+            var obj = new GameObject("HighScoreManager");
+            obj.AddComponent<HighScoreManager>();
+        }
     }
 }
