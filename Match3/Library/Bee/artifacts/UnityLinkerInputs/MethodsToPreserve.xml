@@ -1,4 +1,25 @@
 <linker>
+	<assembly fullname="Assembly-CSharp" ignoreIfMissing="1">
+		<type fullname="OptionsManager">
+			<method name="SetFullscreen"/>
+			<method name="SetMusicVolume"/>
+			<method name="SetSFXVolume"/>
+		</type>
+		<type fullname="PauseManager">
+			<method name="CloseOptions"/>
+			<method name="LoadMainMenu"/>
+			<method name="OpenOptions"/>
+			<method name="TogglePause"/>
+			<method name="TogglePause"/>
+		</type>
+		<type fullname="UIAudioManager">
+			<method name="PlayClick"/>
+			<method name="PlayClick"/>
+			<method name="PlayClick"/>
+			<method name="PlayClick"/>
+			<method name="PlayClick"/>
+		</type>
+	</assembly>
 	<assembly fullname="Unity.RenderPipelines.Core.Runtime" ignoreIfMissing="1">
 		<type fullname="UnityEngine.Rendering.UI.DebugUIHandlerButton">
 			<method name="OnAction"/>

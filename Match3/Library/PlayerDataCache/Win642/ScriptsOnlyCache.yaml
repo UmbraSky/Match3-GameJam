@@ -4,10 +4,13 @@ ScriptsOnlyBuild:
     - Item
     Assembly-CSharp.dll:
     - Board
-    - Item
+    - ButtonHoverEffect
+    - OptionsManager
+    - PauseManager
     - Row
     - ScoreCounter
     - Tile
+    - UIAudioManager
     - bobcharacter
     DOTween.dll:
     - DG.Tweening.Core.DOTweenSettings
@@ -101,8 +104,6 @@ ScriptsOnlyBuild:
     - UnityEngine.Rendering.Universal.WhiteBalance
     Unity.Rider.Editor.dll:
     - Packages.Rider.Editor.UnitTesting.CallbackData
-    Unity.ShaderGraph.Editor.dll:
-    - UnityEditor.ShaderGraph.ShaderGraphProjectSettings
     Unity.TextMeshPro:
     - TMPro.TMP_FontAsset
     - TMPro.TMP_Settings
@@ -140,7 +141,10 @@ ScriptsOnlyBuild:
     - UnityEngine.UI.GraphicRaycaster
     - UnityEngine.UI.HorizontalLayoutGroup
     - UnityEngine.UI.Image
+    - UnityEngine.UI.Outline
     - UnityEngine.UI.RawImage
+    - UnityEngine.UI.Slider
+    - UnityEngine.UI.Toggle
     - UnityEngine.UI.VerticalLayoutGroup
   serializedClasses:
     DOTween:
@@ -264,9 +268,49 @@ ScriptsOnlyBuild:
     - UnityEngine.UI.Navigation
     - UnityEngine.UI.ScrollRect/ScrollRectEvent
     - UnityEngine.UI.Scrollbar/ScrollEvent
+    - UnityEngine.UI.Slider/SliderEvent
     - UnityEngine.UI.SpriteState
     - UnityEngine.UI.Toggle/ToggleEvent
   methodsToPreserve:
+  - assembly: Assembly-CSharp
+    fullTypeName: PauseManager
+    methodName: TogglePause
+  - assembly: Assembly-CSharp
+    fullTypeName: UIAudioManager
+    methodName: PlayClick
+  - assembly: Assembly-CSharp
+    fullTypeName: PauseManager
+    methodName: TogglePause
+  - assembly: Assembly-CSharp
+    fullTypeName: UIAudioManager
+    methodName: PlayClick
+  - assembly: Assembly-CSharp
+    fullTypeName: PauseManager
+    methodName: CloseOptions
+  - assembly: Assembly-CSharp
+    fullTypeName: UIAudioManager
+    methodName: PlayClick
+  - assembly: Assembly-CSharp
+    fullTypeName: OptionsManager
+    methodName: SetMusicVolume
+  - assembly: Assembly-CSharp
+    fullTypeName: OptionsManager
+    methodName: SetFullscreen
+  - assembly: Assembly-CSharp
+    fullTypeName: PauseManager
+    methodName: OpenOptions
+  - assembly: Assembly-CSharp
+    fullTypeName: UIAudioManager
+    methodName: PlayClick
+  - assembly: Assembly-CSharp
+    fullTypeName: PauseManager
+    methodName: LoadMainMenu
+  - assembly: Assembly-CSharp
+    fullTypeName: UIAudioManager
+    methodName: PlayClick
+  - assembly: Assembly-CSharp
+    fullTypeName: OptionsManager
+    methodName: SetSFXVolume
   - assembly: Unity.RenderPipelines.Core.Runtime
     fullTypeName: UnityEngine.Rendering.UI.DebugUIHandlerButton
     methodName: OnAction
@@ -338,9 +382,15 @@ ScriptsOnlyBuild:
     - Class: 114
       Script: {fileID: 11500000, guid: af4d1d5adfb3f7e499f9143909223ad9, type: 3}
     - Class: 114
+      Script: {fileID: 11500000, guid: cdf450140a479c840967850b54ac4624, type: 3}
+    - Class: 114
       Script: {fileID: 16995157, guid: a811bde74b26b53498b4f6d872b09b6d, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 787245d543b862a478ebb557af70a292, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: e06841963376aad439641af9e4edfc6d, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: c525513bab61cdd458f923a1b51663ca, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 87dc9156583e3f943b27a08c0c448a49, type: 3}
     - Class: 114
@@ -355,6 +405,8 @@ ScriptsOnlyBuild:
       Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: e6758fcb02536ff418382af487c13b7f, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 6cb998f2418452148bd04b7f76b1bdb3, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
     - Class: 114
@@ -454,11 +506,15 @@ ScriptsOnlyBuild:
     - Class: 114
       Script: {fileID: 11500000, guid: 31a19414c41e5ae4aae2af33fee712f6, type: 3}
     - Class: 114
+      Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+    - Class: 114
       Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 1aa08ab6e0800fa44ae55d278d1423e3, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 2a4db7a114972834c8e4117be1d82ba3, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
     - Class: 114
@@ -482,6 +538,8 @@ ScriptsOnlyBuild:
     - Class: 223
       Script: {instanceID: 0}
     - Class: 224
+      Script: {instanceID: 0}
+    - Class: 225
       Script: {instanceID: 0}
     - Class: 328
       Script: {instanceID: 0}
@@ -974,6 +1032,12 @@ ScriptsOnlyBuild:
     assemblyName: Unity.RenderPipelines.Core.Runtime
     namespaceName: UnityEngine.Rendering.UI
     className: DebugUIHandlerEnumHistory
+  - hash:
+      serializedVersion: 2
+      Hash: 2ed5bb481900ba9b66718ff064a7ab80
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: bobcharacter
   - hash:
       serializedVersion: 2
       Hash: 51b80d3734ea86b38e3101db98029e15
@@ -2200,6 +2264,12 @@ ScriptsOnlyBuild:
     className: UnityOnBecameInvisibleMessageListener
   - hash:
       serializedVersion: 2
+      Hash: 692b3abdc5ca57bec6ba850881b7ecf3
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: ScoreCounter
+  - hash:
+      serializedVersion: 2
       Hash: f2305da2400dfe6f069770a1a63f0f7c
     assemblyName: Unity.Timeline
     namespaceName: UnityEngine.Timeline
@@ -2218,16 +2288,28 @@ ScriptsOnlyBuild:
     className: DOTweenSettings
   - hash:
       serializedVersion: 2
-      Hash: 692b3abdc5ca57bec6ba850881b7ecf3
+      Hash: ab47a23d6f85ef525e0eb16663660e5d
     assemblyName: Assembly-CSharp
     namespaceName: 
-    className: ScoreCounter
+    className: PauseManager
   - hash:
       serializedVersion: 2
-      Hash: 2ed5bb481900ba9b66718ff064a7ab80
+      Hash: 3ca519614acc6fe9d4e28dbd84c923d8
     assemblyName: Assembly-CSharp
     namespaceName: 
-    className: bobcharacter
+    className: ButtonHoverEffect
+  - hash:
+      serializedVersion: 2
+      Hash: 5aaa9537e831005ebecaba460409303b
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: OptionsManager
+  - hash:
+      serializedVersion: 2
+      Hash: 8b2d9a2a95ceff528d0619dbbb7c5757
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: UIAudioManager
   platform: 19
   scenePathNames:
   - Assets/Scenes/SampleScene.unity

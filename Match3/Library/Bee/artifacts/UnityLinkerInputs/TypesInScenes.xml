@@ -2,10 +2,14 @@
 	<assembly fullname="Assembly-CSharp">
 		<type fullname="Board" preserve="nothing"/>
 		<type fullname="bobcharacter" preserve="nothing"/>
+		<type fullname="ButtonHoverEffect" preserve="nothing"/>
 		<type fullname="Item" preserve="nothing"/>
+		<type fullname="OptionsManager" preserve="nothing"/>
+		<type fullname="PauseManager" preserve="nothing"/>
 		<type fullname="Row" preserve="nothing"/>
 		<type fullname="ScoreCounter" preserve="nothing"/>
 		<type fullname="Tile" preserve="nothing"/>
+		<type fullname="UIAudioManager" preserve="nothing"/>
 	</assembly>
 	<assembly fullname="DOTween">
 		<type fullname="DG.Tweening.Core.DOTweenSettings" preserve="nothing"/>
@@ -113,6 +117,7 @@
 		<type fullname="UnityEngine.Behaviour" preserve="nothing"/>
 		<type fullname="UnityEngine.Camera" preserve="nothing"/>
 		<type fullname="UnityEngine.Canvas" preserve="nothing"/>
+		<type fullname="UnityEngine.CanvasGroup" preserve="nothing"/>
 		<type fullname="UnityEngine.CanvasRenderer" preserve="nothing"/>
 		<type fullname="UnityEngine.Component" preserve="nothing"/>
 		<type fullname="UnityEngine.ComputeShader" preserve="nothing"/>
@@ -148,9 +153,11 @@
 		<type fullname="UnityEngine.UI.Image" preserve="nothing"/>
 		<type fullname="UnityEngine.UI.LayoutElement" preserve="nothing"/>
 		<type fullname="UnityEngine.UI.Mask" preserve="nothing"/>
+		<type fullname="UnityEngine.UI.Outline" preserve="nothing"/>
 		<type fullname="UnityEngine.UI.RawImage" preserve="nothing"/>
 		<type fullname="UnityEngine.UI.Scrollbar" preserve="nothing"/>
 		<type fullname="UnityEngine.UI.ScrollRect" preserve="nothing"/>
+		<type fullname="UnityEngine.UI.Slider" preserve="nothing"/>
 		<type fullname="UnityEngine.UI.Text" preserve="nothing"/>
 		<type fullname="UnityEngine.UI.Toggle" preserve="nothing"/>
 		<type fullname="UnityEngine.UI.VerticalLayoutGroup" preserve="nothing"/>

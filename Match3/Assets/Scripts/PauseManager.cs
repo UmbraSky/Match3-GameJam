@@ -31,25 +31,18 @@ public class PauseManager : MonoBehaviour
     {
         isPaused = !isPaused;
 
-        fadeTween?.Kill(); // 🔥 prevents stuck fade bugs
-
         if (isPaused)
         {
             pauseMenu.SetActive(true);
-
             canvasGroup.alpha = 0f;
-
-            fadeTween = canvasGroup
-                .DOFade(1f, 0.2f)
-                .SetUpdate(true); // 🔥 IMPORTANT (ignores timescale)
+            canvasGroup.DOFade(1f, 0.2f).SetUpdate(true);
 
             Time.timeScale = 0f;
         }
         else
         {
-            fadeTween = canvasGroup
-                .DOFade(0f, 0.2f)
-                .SetUpdate(true) // 🔥 IMPORTANT
+            canvasGroup.DOFade(0f, 0.2f)
+                .SetUpdate(true)
                 .OnComplete(() =>
                 {
                     pauseMenu.SetActive(false);
@@ -69,7 +62,7 @@ public class PauseManager : MonoBehaviour
         optionsPanel.SetActive(false);
         pauseMenu.SetActive(true);
     }
-    
+
     public void LoadMainMenu()
     {
         Time.timeScale = 1f;

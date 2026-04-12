@@ -21,7 +21,15 @@ public class OptionsManager : MonoBehaviour
 
     public void SetFullscreen(bool isFullscreen)
     {
-        Screen.fullScreen = isFullscreen;
+        if (isFullscreen)
+        {
+            Resolution maxRes = Screen.resolutions[Screen.resolutions.Length - 1];
+            Screen.SetResolution(maxRes.width, maxRes.height, true);
+        }
+        else
+        {
+            Screen.SetResolution(1280, 720, false);
+        }
     }
 
     public void SetMusicVolume(float volume)

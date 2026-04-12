@@ -1,0 +1,27 @@
+{
+  "player_build_data": [
+    {
+      "type": "playerBuildTimingData",
+      "msg": {
+        "build_event_id": "2a68d42bdb4d78b488695cd8b27ec444",
+        "build_player": 7121,
+        "preprocess_player": 143,
+        "produce_player_script_assemblies": 830,
+        "build_scripts_dlls": 44,
+        "writing_asset_files": 1077,
+        "postprocess_built_player": 1107,
+        "node_summary_table": []
+      },
+      "version": 1
+    },
+    {
+      "type": "unityLinkerData",
+      "msg": {
+        "build_event_id": "2a68d42bdb4d78b488695cd8b27ec444",
+        "node_executed": false,
+        "option_rule_set": "Copy"
+      },
+      "version": 1
+    }
+  ]
+}
