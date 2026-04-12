@@ -8,6 +8,6 @@ public class NameInput : MonoBehaviour
 
     public string GetName()
     {
-        return input.text.ToUpper().Substring(0, Mathf.Min(4, input.text.Length));
+        return input.text.ToUpper().Substring(0, Mathf.Min(3, input.text.Length));
     }
 }

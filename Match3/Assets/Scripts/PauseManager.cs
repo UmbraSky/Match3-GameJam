@@ -10,6 +10,7 @@ public class PauseManager : MonoBehaviour
 
     private bool isPaused = false;
     private Tween fadeTween;
+    public NameInputUI nameInputUI;
 
     private void Awake()
     {
@@ -68,11 +69,18 @@ public class PauseManager : MonoBehaviour
 
     public void LoadMainMenu()
     {
-        EnsureHighScoreManager();
-        Time.timeScale = 1f;
-        HighScoreManager.Instance.AddScore(NameInput.PlayerName, ScoreCounter.Instance.Score);
-        SceneManager.LoadScene("MainMenu");
+        Time.timeScale = 0f;
+        pauseMenu.SetActive(false);
+        
+        nameInputUI.Open((playerName) =>
+        {
+            HighScoreManager.Instance.AddScore(playerName, ScoreCounter.Instance.Score);
+
+            Time.timeScale = 1f;
+            SceneManager.LoadScene("MainMenu");
+        });
     }
+    
 
     void EnsureHighScoreManager()
     {

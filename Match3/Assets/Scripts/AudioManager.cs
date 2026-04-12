@@ -52,8 +52,23 @@ public class AudioManager : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
+    public void PlayMusic(AudioClip clip)
+    {
+        if (musicSource == null || clip == null || musicSource.clip == clip) return;
+        
+        musicSource.clip = clip;
+        musicSource.Play();
+    }
+
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         DOTween.KillAll();
+
+        // Look for a "SceneMusic" component in the new scene
+        SceneMusic sceneMusic = FindFirstObjectByType<SceneMusic>();
+        if (sceneMusic != null)
+        {
+            PlayMusic(sceneMusic.musicClip);
+        }
     }
 }
