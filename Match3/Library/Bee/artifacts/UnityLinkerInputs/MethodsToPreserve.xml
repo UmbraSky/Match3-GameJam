@@ -11,6 +11,7 @@
 		</type>
 		<type fullname="NameInputUI">
 			<method name="Confirm"/>
+			<method name="Confirm"/>
 		</type>
 		<type fullname="OptionsManager">
 			<method name="SetFullscreen"/>

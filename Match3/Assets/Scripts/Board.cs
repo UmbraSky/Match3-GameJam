@@ -56,30 +56,35 @@ public sealed class Board : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Z))
-        {
-            EmotionManager.Instance.AddCharge(EmotionType.Anger, 10);
-        }
+        // if (Input.GetKeyDown(KeyCode.Z))
+        // {
+        //     EmotionManager.Instance.AddCharge(EmotionType.Anger, 10);
+        // }
 
-        if (Input.GetKeyDown(KeyCode.X))
-        {
-            EmotionManager.Instance.AddCharge(EmotionType.Joy, 10);
-        }
+        // if (Input.GetKeyDown(KeyCode.X))
+        // {
+        //     EmotionManager.Instance.AddCharge(EmotionType.Joy, 10);
+        // }
 
-        if (Input.GetKeyDown(KeyCode.C))
-        {
-            EmotionManager.Instance.AddCharge(EmotionType.Fear, 10);
-        }
+        // if (Input.GetKeyDown(KeyCode.C))
+        // {
+        //     EmotionManager.Instance.AddCharge(EmotionType.Fear, 10);
+        // }
 
-        if (Input.GetKeyDown(KeyCode.V))
-        {
-            EmotionManager.Instance.AddCharge(EmotionType.Sadness, 15);
-        }
+        // if (Input.GetKeyDown(KeyCode.V))
+        // {
+        //     EmotionManager.Instance.AddCharge(EmotionType.Sadness, 15);
+        // }
 
-        if (Input.GetKeyDown(KeyCode.B))
-        {
-            EmotionManager.Instance.AddCharge(EmotionType.Empathy, 20);
-        }
+        // if (Input.GetKeyDown(KeyCode.B))
+        // {
+        //     EmotionManager.Instance.AddCharge(EmotionType.Empathy, 20);
+        // }
+        
+        // if (Input.GetKeyDown(KeyCode.P))
+        // {
+        //     EmotionManager.Instance.AddCharge(EmotionType.Calm, 20);
+        // }
     }
 
     public async void Select(Tile tile)

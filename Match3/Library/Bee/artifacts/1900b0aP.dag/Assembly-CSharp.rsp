@@ -382,6 +382,8 @@
 "Assets/Scripts/AudioManager.cs"
 "Assets/Scripts/Board.cs"
 "Assets/Scripts/ButtonHoverEffect.cs"
+"Assets/Scripts/EmotionBalanceManager.cs"
+"Assets/Scripts/EmotionBalanceUI.cs"
 "Assets/Scripts/EmotionFXManager.cs"
 "Assets/Scripts/EmotionManager.cs"
 "Assets/Scripts/EmotionSliderUI.cs"

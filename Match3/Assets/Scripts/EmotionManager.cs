@@ -23,6 +23,7 @@ public class EmotionManager : MonoBehaviour
                 EmotionType.Fear => 10,
                 EmotionType.Sadness => 15,
                 EmotionType.Empathy => 30,
+                EmotionType.Calm => 50,
                 _ => 10
             };
         }
@@ -30,7 +31,6 @@ public class EmotionManager : MonoBehaviour
 
     public void AddCharge(EmotionType type, int amount = 1)
     {
-        if (type == EmotionType.Calm) return;
         meters[type] += amount;
 
         if (meters[type] >= thresholds[type])
@@ -109,6 +109,17 @@ public class EmotionManager : MonoBehaviour
                 }
                 Board.Instance.ClearBoard();
                 break;
+            case EmotionType.Calm:
+            {
+                EmotionFXManager.Instance.PlayFX(
+                    EmotionType.Calm,
+                    "CALM! Balanced Emotions!",
+                    Color.cyan
+                );
+
+                EmotionBalanceManager.Instance.RebalanceToNeutral();
+                break;
+            }
         }
     }
 }

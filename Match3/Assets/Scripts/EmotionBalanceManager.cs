@@ -24,6 +24,10 @@ public class EmotionBalanceManager : MonoBehaviour
 
             balances[e] = 0.5f;
         }
+        foreach (var key in balances.Keys.ToList())
+        {
+            if (key == EmotionType.Calm) continue;
+        }
     }
 
     private void Start()
@@ -31,38 +35,38 @@ public class EmotionBalanceManager : MonoBehaviour
         EmotionBalanceManager.ResetGameState();
     }
 
-    private void Update()
-    {
-        if (Input.GetKeyDown(KeyCode.A))
-            ForceLoseHigh(EmotionType.Anger);
+    // private void Update()
+    // {
+    //     if (Input.GetKeyDown(KeyCode.A))
+    //         ForceLoseHigh(EmotionType.Anger);
 
-        if (Input.GetKeyDown(KeyCode.S))
-            ForceLoseHigh(EmotionType.Joy);
+    //     if (Input.GetKeyDown(KeyCode.S))
+    //         ForceLoseHigh(EmotionType.Joy);
 
-        if (Input.GetKeyDown(KeyCode.D))
-            ForceLoseHigh(EmotionType.Fear);
+    //     if (Input.GetKeyDown(KeyCode.D))
+    //         ForceLoseHigh(EmotionType.Fear);
 
-        if (Input.GetKeyDown(KeyCode.F))
-            ForceLoseHigh(EmotionType.Sadness);
+    //     if (Input.GetKeyDown(KeyCode.F))
+    //         ForceLoseHigh(EmotionType.Sadness);
 
-        if (Input.GetKeyDown(KeyCode.G))
-            ForceLoseHigh(EmotionType.Empathy);
+    //     if (Input.GetKeyDown(KeyCode.G))
+    //         ForceLoseHigh(EmotionType.Empathy);
 
-        if (Input.GetKeyDown(KeyCode.Q))
-            ForceLoseLow(EmotionType.Anger);
+    //     if (Input.GetKeyDown(KeyCode.Q))
+    //         ForceLoseLow(EmotionType.Anger);
 
-        if (Input.GetKeyDown(KeyCode.W))
-            ForceLoseLow(EmotionType.Joy);
+    //     if (Input.GetKeyDown(KeyCode.W))
+    //         ForceLoseLow(EmotionType.Joy);
 
-        if (Input.GetKeyDown(KeyCode.E))
-            ForceLoseLow(EmotionType.Fear);
+    //     if (Input.GetKeyDown(KeyCode.E))
+    //         ForceLoseLow(EmotionType.Fear);
 
-        if (Input.GetKeyDown(KeyCode.R))
-            ForceLoseLow(EmotionType.Sadness);
+    //     if (Input.GetKeyDown(KeyCode.R))
+    //         ForceLoseLow(EmotionType.Sadness);
 
-        if (Input.GetKeyDown(KeyCode.T))
-            ForceLoseLow(EmotionType.Empathy);
-    }
+    //     if (Input.GetKeyDown(KeyCode.T))
+    //         ForceLoseLow(EmotionType.Empathy);
+    // }
 
     public float GetBalance(EmotionType type) => balances[type];
     
@@ -72,7 +76,7 @@ public class EmotionBalanceManager : MonoBehaviour
         {
             if (key == mainType)
             {
-                balances[key] += amount * 0.04f;
+                balances[key] += amount * 0.03f;
             }
             else
             {
@@ -209,6 +213,41 @@ public class EmotionBalanceManager : MonoBehaviour
             {
                 Instance.balances[key] = 0.5f;
             }
+        }
+    }
+    public void RebalanceToNeutral()
+    {
+        if (IsGameOver) return;
+        StartCoroutine(RebalanceRoutine());
+    }
+    private IEnumerator RebalanceRoutine()
+    {
+        float duration = 1.0f;
+        float elapsed = 0f;
+
+        Dictionary<EmotionType, float> startValues = new();
+
+        foreach (var key in balances.Keys.ToList())
+        {
+            startValues[key] = balances[key];
+        }
+
+        while (elapsed < duration)
+        {
+            float t = elapsed / duration;
+
+            foreach (var key in balances.Keys.ToList())
+            {
+                balances[key] = Mathf.Lerp(startValues[key], 0.5f, t);
+            }
+
+            elapsed += Time.unscaledDeltaTime;
+            yield return null;
+        }
+
+        foreach (var key in balances.Keys.ToList())
+        {
+            balances[key] = 0.5f;
         }
     }
 }

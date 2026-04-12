@@ -4,6 +4,8 @@
 		<type fullname="Board" preserve="nothing"/>
 		<type fullname="bobcharacter" preserve="nothing"/>
 		<type fullname="ButtonHoverEffect" preserve="nothing"/>
+		<type fullname="EmotionBalanceManager" preserve="nothing"/>
+		<type fullname="EmotionBalanceUI" preserve="nothing"/>
 		<type fullname="EmotionFXManager" preserve="nothing"/>
 		<type fullname="EmotionManager" preserve="nothing"/>
 		<type fullname="EmotionSliderUI" preserve="nothing"/>
@@ -24,7 +26,6 @@
 		<type fullname="DG.Tweening.Core.DOTweenSettings" preserve="nothing"/>
 	</assembly>
 	<assembly fullname="Unity.2D.Animation.Runtime">
-		<type fullname="UnityEngine.U2D.Animation.BufferManager" preserve="nothing"/>
 		<type fullname="UnityEngine.U2D.Animation.DeformationManager" preserve="nothing"/>
 		<type fullname="UnityEngine.U2D.Animation.DeformationManagerUpdater" preserve="nothing"/>
 	</assembly>

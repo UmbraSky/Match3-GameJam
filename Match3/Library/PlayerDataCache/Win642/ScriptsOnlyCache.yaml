@@ -6,12 +6,13 @@ ScriptsOnlyBuild:
     - AudioManager
     - Board
     - ButtonHoverEffect
+    - EmotionBalanceManager
+    - EmotionBalanceUI
     - EmotionFXManager
     - EmotionManager
     - EmotionSliderUI
     - HighScoreManager
     - HighScoreUI
-    - Item
     - MainMenuManager
     - NameInputUI
     - OptionsManager
@@ -27,7 +28,6 @@ ScriptsOnlyBuild:
     Unity.2D.Animation.Editor.dll:
     - UnityEditor.U2D.Animation.BoneGizmo
     Unity.2D.Animation.Runtime.dll:
-    - UnityEngine.U2D.Animation.BufferManager
     - UnityEngine.U2D.Animation.DeformationManager
     - UnityEngine.U2D.Animation.DeformationManagerUpdater
     Unity.2D.IK.Editor.dll:
@@ -392,6 +392,9 @@ ScriptsOnlyBuild:
     fullTypeName: NameInputUI
     methodName: Confirm
   - assembly: Assembly-CSharp
+    fullTypeName: NameInputUI
+    methodName: Confirm
+  - assembly: Assembly-CSharp
     fullTypeName: PauseManager
     methodName: CloseOptions
   - assembly: Assembly-CSharp
@@ -444,6 +447,10 @@ ScriptsOnlyBuild:
       Script: {fileID: 11500000, guid: af4d1d5adfb3f7e499f9143909223ad9, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: cdf450140a479c840967850b54ac4624, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: f41398f08b3fbdb40b123ce62bed001c, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 9aca5e709b11da945b4b316e701bde93, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: b8347b92b1e6ecb4aaf20d5d7643a87b, type: 3}
     - Class: 114
@@ -1084,6 +1091,12 @@ ScriptsOnlyBuild:
     className: TrackedDeviceRaycaster
   - hash:
       serializedVersion: 2
+      Hash: 6e3c87a979e0d86482e394030dbf32a5
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: EmotionBalanceUI
+  - hash:
+      serializedVersion: 2
       Hash: 33656f83bb0079184b2206a69690ec46
     assemblyName: UnityEngine.UI
     namespaceName: UnityEngine.UI
@@ -1652,6 +1665,12 @@ ScriptsOnlyBuild:
     assemblyName: Unity.RenderPipelines.Core.Runtime
     namespaceName: UnityEngine.Rendering
     className: VolumeComponent
+  - hash:
+      serializedVersion: 2
+      Hash: e62a017cee80857cfb21c664fc6d110a
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: EmotionBalanceManager
   - hash:
       serializedVersion: 2
       Hash: 13f262cc0741566a7ab72682984bc3e1
