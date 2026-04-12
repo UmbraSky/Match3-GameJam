@@ -3,13 +3,18 @@ ScriptsOnlyBuild:
     Assembly-CSharp:
     - Item
     Assembly-CSharp.dll:
+    - AudioManager
     - Board
     - ButtonHoverEffect
+    - HighScoreManager
+    - HighScoreUI
     - Item
     - MainMenuManager
+    - NameInputUI
     - OptionsManager
     - PauseManager
     - Row
+    - SceneMusic
     - ScoreCounter
     - Tile
     - UIAudioManager
@@ -112,6 +117,7 @@ ScriptsOnlyBuild:
     - TMPro.TMP_StyleSheet
     Unity.TextMeshPro.dll:
     - TMPro.TMP_FontAsset
+    - TMPro.TMP_InputField
     - TMPro.TMP_Settings
     - TMPro.TMP_StyleSheet
     - TMPro.TextMeshProUGUI
@@ -143,8 +149,10 @@ ScriptsOnlyBuild:
     - UnityEngine.UI.GraphicRaycaster
     - UnityEngine.UI.HorizontalLayoutGroup
     - UnityEngine.UI.Image
+    - UnityEngine.UI.LayoutElement
     - UnityEngine.UI.Outline
     - UnityEngine.UI.RawImage
+    - UnityEngine.UI.RectMask2D
     - UnityEngine.UI.Slider
     - UnityEngine.UI.Toggle
     - UnityEngine.UI.VerticalLayoutGroup
@@ -240,6 +248,11 @@ ScriptsOnlyBuild:
     - TMPro.TMP_Character
     - TMPro.TMP_FontFeatureTable
     - TMPro.TMP_FontWeightPair
+    - TMPro.TMP_InputField/OnChangeEvent
+    - TMPro.TMP_InputField/SelectionEvent
+    - TMPro.TMP_InputField/SubmitEvent
+    - TMPro.TMP_InputField/TextSelectionEvent
+    - TMPro.TMP_InputField/TouchScreenKeyboardEvent
     - TMPro.TMP_Style
     - TMPro.VertexGradient
     Unity.UnifiedRayTracing.Runtime:
@@ -275,14 +288,32 @@ ScriptsOnlyBuild:
     - UnityEngine.UI.Toggle/ToggleEvent
   methodsToPreserve:
   - assembly: Assembly-CSharp
+    fullTypeName: UIAudioManager
+    methodName: PlayClick
+  - assembly: Assembly-CSharp
     fullTypeName: MainMenuManager
     methodName: StartGame
+  - assembly: Assembly-CSharp
+    fullTypeName: UIAudioManager
+    methodName: PlayClick
   - assembly: Assembly-CSharp
     fullTypeName: MainMenuManager
     methodName: CloseOptions
   - assembly: Assembly-CSharp
+    fullTypeName: UIAudioManager
+    methodName: PlayClick
+  - assembly: Assembly-CSharp
     fullTypeName: MainMenuManager
     methodName: QuitGame
+  - assembly: Assembly-CSharp
+    fullTypeName: UIAudioManager
+    methodName: PlayClick
+  - assembly: Assembly-CSharp
+    fullTypeName: HighScoreUI
+    methodName: Close
+  - assembly: Assembly-CSharp
+    fullTypeName: UIAudioManager
+    methodName: PlayClick
   - assembly: Assembly-CSharp
     fullTypeName: OptionsManager
     methodName: SetSFXVolume
@@ -292,6 +323,9 @@ ScriptsOnlyBuild:
   - assembly: Assembly-CSharp
     fullTypeName: MainMenuManager
     methodName: OpenOptions
+  - assembly: Assembly-CSharp
+    fullTypeName: UIAudioManager
+    methodName: PlayClick
   - assembly: Assembly-CSharp
     fullTypeName: OptionsManager
     methodName: SetMusicVolume
@@ -350,6 +384,9 @@ ScriptsOnlyBuild:
     fullTypeName: UIAudioManager
     methodName: PlayClick
   - assembly: Assembly-CSharp
+    fullTypeName: NameInputUI
+    methodName: Confirm
+  - assembly: Assembly-CSharp
     fullTypeName: PauseManager
     methodName: CloseOptions
   - assembly: Assembly-CSharp
@@ -392,8 +429,6 @@ ScriptsOnlyBuild:
       Script: {instanceID: 0}
     - Class: 81
       Script: {instanceID: 0}
-    - Class: 82
-      Script: {instanceID: 0}
     - Class: 83
       Script: {instanceID: 0}
     - Class: 84
@@ -405,21 +440,25 @@ ScriptsOnlyBuild:
     - Class: 114
       Script: {fileID: 11500000, guid: cdf450140a479c840967850b54ac4624, type: 3}
     - Class: 114
+      Script: {fileID: 11500000, guid: 2e1927aa0683d8244a7727e4387589e8, type: 3}
+    - Class: 114
       Script: {fileID: 11500000, guid: e06841963376aad439641af9e4edfc6d, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: c525513bab61cdd458f923a1b51663ca, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 87dc9156583e3f943b27a08c0c448a49, type: 3}
     - Class: 114
+      Script: {fileID: 11500000, guid: 10fb6bb3af036dd41a4b9c6ae441f6da, type: 3}
+    - Class: 114
       Script: {fileID: 11500000, guid: e5b4b377df1bf9c459b3b8b7c88e166f, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
     - Class: 114
+      Script: {fileID: 11500000, guid: 2da0c512f12947e489f739169773d7ca, type: 3}
+    - Class: 114
       Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: e6758fcb02536ff418382af487c13b7f, type: 3}
-    - Class: 114
-      Script: {fileID: 11500000, guid: 6cb998f2418452148bd04b7f76b1bdb3, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 76c392e42b5098c458856cdf6ecaaaa1, type: 3}
     - Class: 114
@@ -445,9 +484,13 @@ ScriptsOnlyBuild:
     - Class: 114
       Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
     - Class: 114
+      Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+    - Class: 114
       Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 1344c3c82d62a2a41a3576d8abb8e3ea, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 3312d7739989d2b4e91e6319e9a96d76, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
     - Class: 114
@@ -504,15 +547,23 @@ ScriptsOnlyBuild:
     - Class: 104
       Script: {instanceID: 0}
     - Class: 114
+      Script: {fileID: 11500000, guid: 84bb90f4fab9fdf41a4892194866f348, type: 3}
+    - Class: 114
       Script: {fileID: 11500000, guid: cdf450140a479c840967850b54ac4624, type: 3}
     - Class: 114
       Script: {fileID: 16995157, guid: a811bde74b26b53498b4f6d872b09b6d, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 081863495f486624ea505b2d3d1558fc, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 9f8b820c365817e498c56ce3507fa0da, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 787245d543b862a478ebb557af70a292, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 270a509d6f5631d4bb246c8730e2ee3c, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: e06841963376aad439641af9e4edfc6d, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 10fb6bb3af036dd41a4b9c6ae441f6da, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 71c1514a6bd24e1e882cebbe1904ce04, type: 3}
     - Class: 114
@@ -2390,7 +2441,7 @@ ScriptsOnlyBuild:
     className: DOTweenSettings
   - hash:
       serializedVersion: 2
-      Hash: ab47a23d6f85ef525e0eb16663660e5d
+      Hash: 99ae400582ae320784887d5cddeb8431
     assemblyName: Assembly-CSharp
     namespaceName: 
     className: PauseManager
@@ -2402,7 +2453,7 @@ ScriptsOnlyBuild:
     className: ButtonHoverEffect
   - hash:
       serializedVersion: 2
-      Hash: 5aaa9537e831005ebecaba460409303b
+      Hash: d25ef610476096bb2eb9414366db2a75
     assemblyName: Assembly-CSharp
     namespaceName: 
     className: OptionsManager
@@ -2414,10 +2465,46 @@ ScriptsOnlyBuild:
     className: UIAudioManager
   - hash:
       serializedVersion: 2
-      Hash: 04d1ae393b7094e03233e2acf53e1010
+      Hash: 3bd957d82e5dca521431cd48403cf3df
     assemblyName: Assembly-CSharp
     namespaceName: 
     className: MainMenuManager
+  - hash:
+      serializedVersion: 2
+      Hash: dc1346b3c7eb1e1df25b7b2e00323d20
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: AudioManager
+  - hash:
+      serializedVersion: 2
+      Hash: 4d687d71cec14421edc2882e4822c59a
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: HighScoreManager
+  - hash:
+      serializedVersion: 2
+      Hash: db7824deae6e337441510af2f7d8c00a
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: NameInput
+  - hash:
+      serializedVersion: 2
+      Hash: b6d86a7bb307c9928a5d4fa3268efde8
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: HighScoreUI
+  - hash:
+      serializedVersion: 2
+      Hash: 47b14f266c337bac8f9449bf17b7b49a
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: NameInputUI
+  - hash:
+      serializedVersion: 2
+      Hash: 98e0ff3cf4af630f0bfffbbf51268cb4
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: SceneMusic
   platform: 19
   scenePathNames:
   - Assets/Scenes/MainMenu.unity

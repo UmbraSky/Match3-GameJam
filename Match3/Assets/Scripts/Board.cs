@@ -53,54 +53,31 @@ public sealed class Board : MonoBehaviour
 
     }
 
-    private async Task Update()
+    private void Update()
     {
         if (Input.GetKeyDown(KeyCode.Z))
         {
-            Debug.Log("Z pressed");
-            _powerupMode = PowerupMode.Explode;
+            EmotionManager.Instance.AddCharge(EmotionType.Anger, 10);
         }
 
         if (Input.GetKeyDown(KeyCode.X))
         {
-            Debug.Log("X pressed");
-            _powerupMode = PowerupMode.Cross;
+            EmotionManager.Instance.AddCharge(EmotionType.Joy, 10);
         }
 
-        if (_powerupMode != PowerupMode.None && !_isSwapping)
+        if (Input.GetKeyDown(KeyCode.C))
         {
-            var tile = GetTileUnderMouse();
-            Debug.Log(GetTileUnderMouse());
-
-            if (tile != null)
-            {
-                if (_powerupMode == PowerupMode.Explode)
-                    ShowExplosionPreview(tile);
-
-                else if (_powerupMode == PowerupMode.Cross)
-                    ShowCrossPreview(tile);
-
-                if (Input.GetMouseButtonDown(0))
-                {
-                    ClearHighlights();
-
-                    if (_powerupMode == PowerupMode.Explode)
-                        await Explode3x3(tile);
-
-                    else if (_powerupMode == PowerupMode.Cross)
-                        await ClearCross(tile);
-
-                    _powerupMode = PowerupMode.None;
-                } else if (Input.GetMouseButtonDown(1))
-                {
-                    ClearHighlights();
-                    _powerupMode = PowerupMode.None;
-                }
-            }
+            EmotionManager.Instance.AddCharge(EmotionType.Fear, 10);
         }
-        else
+
+        if (Input.GetKeyDown(KeyCode.V))
         {
-            ClearHighlights();
+            EmotionManager.Instance.AddCharge(EmotionType.Sadness, 15);
+        }
+
+        if (Input.GetKeyDown(KeyCode.B))
+        {
+            EmotionManager.Instance.AddCharge(EmotionType.Empathy, 20);
         }
     }
 
@@ -203,9 +180,19 @@ public sealed class Board : MonoBehaviour
                 if (connectedTiles.Count < 3) continue;
 
                 poppedAny = true;
+                
+                var item = tile.Item;
+
+                if (item != null && EmotionManager.Instance != null)
+                {
+                    EmotionManager.Instance.AddCharge(item.type, connectedTiles.Count);
+                }
 
                 AudioManager.Instance.sfxSource.PlayOneShot(collectSound);
-                ScoreCounter.Instance.Score += tile.Item.value * connectedTiles.Count;
+                if (tile.Item != null && ScoreCounter.Instance != null)
+                {
+                    ScoreCounter.Instance.AddScore(tile.Item.value * connectedTiles.Count);
+                }
 
                 var deflateSequence = DOTween.Sequence();
                 foreach (var connectedTile in connectedTiles)
@@ -455,8 +442,15 @@ public sealed class Board : MonoBehaviour
 
         var seq = DOTween.Sequence();
 
+        int totalScore = 0;
+
         foreach (var t in unique)
         {
+            if (t.Item != null)
+            {
+                totalScore += t.Item.value;
+            }
+
             seq.Join(t.icon.transform
                 .DOScale(Vector3.zero, TweenDuration)
                 .SetUpdate(true));
@@ -466,6 +460,10 @@ public sealed class Board : MonoBehaviour
 
         foreach (var t in unique)
             t.Item = null;
+
+        ScoreCounter.Instance.AddScore(totalScore);
+
+        AudioManager.Instance.sfxSource.PlayOneShot(collectSound);
 
         await CollapseColumns();
         await RefillBoard();
@@ -516,5 +514,56 @@ public sealed class Board : MonoBehaviour
         }
 
         await PopTiles(list);
+    }
+    public async Task TriggerFearConversion(int amount)
+    {
+        var normalTiles = Tiles
+            .Cast<Tile>()
+            .Where(t => t.Item != null && t.Item.type != EmotionType.Calm)
+            .ToList();
+
+        if (normalTiles.Count == 0) return;
+
+        int conversions = Mathf.Min(amount, normalTiles.Count);
+
+        for (int i = 0; i < conversions; i++)
+        {
+            var tile = normalTiles[UnityEngine.Random.Range(0, normalTiles.Count)];
+            normalTiles.Remove(tile);
+
+            tile.Item = ItemDatabase.Items.First(i => i.type == EmotionType.Fear);
+
+            await tile.icon.transform
+                .DOScale(1.2f, 0.1f)
+                .SetLoops(2, LoopType.Yoyo)
+                .SetUpdate(true)
+                .AsyncWaitForCompletion();
+        }
+    }
+
+    public void TriggerAnger(Tile center)
+    {
+        _ = Explode3x3(center);
+    }
+
+    public void TriggerJoy(Tile center)
+    {
+        _ = ClearCross(center);
+    }
+
+    public void ClearBoard()
+    {
+        var allTiles = Tiles
+            .Cast<Tile>()
+            .Where(t => t.Item != null)
+            .ToList();
+
+        _ = PopTiles(allTiles);
+    }
+    
+    public Tile GetRandomTile()
+    {
+        var all = Tiles.Cast<Tile>().ToList();
+        return all[UnityEngine.Random.Range(0, all.Count)];
     }
 }

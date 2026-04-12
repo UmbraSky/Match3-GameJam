@@ -1,13 +1,18 @@
 <linker>
 	<assembly fullname="Assembly-CSharp">
+		<type fullname="AudioManager" preserve="nothing"/>
 		<type fullname="Board" preserve="nothing"/>
 		<type fullname="bobcharacter" preserve="nothing"/>
 		<type fullname="ButtonHoverEffect" preserve="nothing"/>
+		<type fullname="HighScoreManager" preserve="nothing"/>
+		<type fullname="HighScoreUI" preserve="nothing"/>
 		<type fullname="Item" preserve="nothing"/>
 		<type fullname="MainMenuManager" preserve="nothing"/>
+		<type fullname="NameInputUI" preserve="nothing"/>
 		<type fullname="OptionsManager" preserve="nothing"/>
 		<type fullname="PauseManager" preserve="nothing"/>
 		<type fullname="Row" preserve="nothing"/>
+		<type fullname="SceneMusic" preserve="nothing"/>
 		<type fullname="ScoreCounter" preserve="nothing"/>
 		<type fullname="Tile" preserve="nothing"/>
 		<type fullname="UIAudioManager" preserve="nothing"/>
@@ -96,6 +101,7 @@
 	<assembly fullname="Unity.TextMeshPro">
 		<type fullname="TMPro.TextMeshProUGUI" preserve="nothing"/>
 		<type fullname="TMPro.TMP_FontAsset" preserve="nothing"/>
+		<type fullname="TMPro.TMP_InputField" preserve="nothing"/>
 		<type fullname="TMPro.TMP_Settings" preserve="nothing"/>
 		<type fullname="TMPro.TMP_StyleSheet" preserve="nothing"/>
 	</assembly>
@@ -157,6 +163,7 @@
 		<type fullname="UnityEngine.UI.Mask" preserve="nothing"/>
 		<type fullname="UnityEngine.UI.Outline" preserve="nothing"/>
 		<type fullname="UnityEngine.UI.RawImage" preserve="nothing"/>
+		<type fullname="UnityEngine.UI.RectMask2D" preserve="nothing"/>
 		<type fullname="UnityEngine.UI.Scrollbar" preserve="nothing"/>
 		<type fullname="UnityEngine.UI.ScrollRect" preserve="nothing"/>
 		<type fullname="UnityEngine.UI.Slider" preserve="nothing"/>

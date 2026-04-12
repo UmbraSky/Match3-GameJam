@@ -1,10 +1,16 @@
 <linker>
 	<assembly fullname="Assembly-CSharp" ignoreIfMissing="1">
+		<type fullname="HighScoreUI">
+			<method name="Close"/>
+		</type>
 		<type fullname="MainMenuManager">
 			<method name="CloseOptions"/>
 			<method name="OpenOptions"/>
 			<method name="QuitGame"/>
 			<method name="StartGame"/>
+		</type>
+		<type fullname="NameInputUI">
+			<method name="Confirm"/>
 		</type>
 		<type fullname="OptionsManager">
 			<method name="SetFullscreen"/>
@@ -22,6 +28,12 @@
 			<method name="TogglePause"/>
 		</type>
 		<type fullname="UIAudioManager">
+			<method name="PlayClick"/>
+			<method name="PlayClick"/>
+			<method name="PlayClick"/>
+			<method name="PlayClick"/>
+			<method name="PlayClick"/>
+			<method name="PlayClick"/>
 			<method name="PlayClick"/>
 			<method name="PlayClick"/>
 			<method name="PlayClick"/>

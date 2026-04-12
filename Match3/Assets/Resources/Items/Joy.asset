@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Item
   value: 5
   sprite: {fileID: 21300000, guid: f8469d407e6ad3a448e1803e8437ede4, type: 3}
+  type: 1

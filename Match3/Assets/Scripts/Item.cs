@@ -5,15 +5,8 @@ public sealed class Item : ScriptableObject
 {
     public int value; 
     public Sprite sprite;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    public EmotionType type;
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
+    public bool IsNeutral => type == EmotionType.Calm;
+    
 }

@@ -16,13 +16,13 @@
                             "inputVariants": 1,
                             "outputVariants": 1,
                             "variantName": "Kernel: ComputePositionNormal",
-                            "stripTimeMs": 0.00030000000000000003
+                            "stripTimeMs": 0.0027
                         },
                         {
                             "inputVariants": 1,
                             "outputVariants": 1,
                             "variantName": "Kernel: ComputePositionNormal",
-                            "stripTimeMs": 0.00030000000000000003
+                            "stripTimeMs": 0.0007
                         }
                     ]
                 }
@@ -48,13 +48,13 @@
                             "inputVariants": 12,
                             "outputVariants": 12,
                             "variantName": "Kernel: TextureReduce",
-                            "stripTimeMs": 0.0002
+                            "stripTimeMs": 0.0004
                         },
                         {
                             "inputVariants": 12,
                             "outputVariants": 12,
                             "variantName": "Kernel: TextureCopy",
-                            "stripTimeMs": 0.0002
+                            "stripTimeMs": 0.00030000000000000003
                         },
                         {
                             "inputVariants": 12,

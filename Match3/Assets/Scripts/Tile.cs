@@ -40,7 +40,6 @@ public class Tile : MonoBehaviour
             }
         }
     }
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Start()
 {
     button.onClick.AddListener(() =>
@@ -49,12 +48,6 @@ public class Tile : MonoBehaviour
         Board.Instance.Select(this);
     });
 }
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 
     public List<Tile> GetConnectedTiles()
     {

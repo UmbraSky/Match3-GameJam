@@ -3,22 +3,35 @@
     {
       "type": "playerBuildTimingData",
       "msg": {
-        "build_event_id": "3bc5d87cae472bd40a2f0f78d0c2b0ca",
-        "build_player": 7868,
-        "preprocess_player": 127,
-        "produce_player_script_assemblies": 1051,
-        "build_scripts_dlls": 55,
-        "writing_asset_files": 1125,
-        "postprocess_built_player": 2311,
-        "node_summary_table": []
+        "build_event_id": "f791f5e3ef92a4c42bb8117b66017205",
+        "build_player": 32896,
+        "preprocess_player": 304,
+        "produce_player_script_assemblies": 6874,
+        "build_scripts_dlls": 69,
+        "writing_asset_files": 2533,
+        "postprocess_built_player": 19866,
+        "node_summary_table": [
+          {
+            "name": "Csc",
+            "duration": 316
+          },
+          {
+            "name": "Csc",
+            "duration": 230
+          },
+          {
+            "name": "UnityLinker.exe",
+            "duration": 2609
+          }
+        ]
       },
       "version": 1
     },
     {
       "type": "unityLinkerData",
       "msg": {
-        "build_event_id": "3bc5d87cae472bd40a2f0f78d0c2b0ca",
-        "node_executed": false,
+        "build_event_id": "f791f5e3ef92a4c42bb8117b66017205",
+        "node_executed": true,
         "option_rule_set": "Copy"
       },
       "version": 1
