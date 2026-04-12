@@ -490,6 +490,7 @@
 "Assets/Scripts/AudioManager.cs"
 "Assets/Scripts/Board.cs"
 "Assets/Scripts/ButtonHoverEffect.cs"
+"Assets/Scripts/EmotionFXManager.cs"
 "Assets/Scripts/EmotionManager.cs"
 "Assets/Scripts/EmotionSliderUI.cs"
 "Assets/Scripts/EmotionType.cs"

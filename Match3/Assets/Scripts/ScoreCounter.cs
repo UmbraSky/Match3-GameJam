@@ -8,6 +8,7 @@ public sealed class ScoreCounter : MonoBehaviour
     private int _score;
     private float _multiplier = 1f;
     private int _swapCounter = 0;
+    public int RemainingSwaps => _swapCounter;
 
     public int Score
     {
@@ -41,6 +42,9 @@ public sealed class ScoreCounter : MonoBehaviour
         _swapCounter--;
 
         if (_swapCounter <= 0)
+        {
+            _swapCounter = 0;
             _multiplier = 1f;
+        }
     }
 }

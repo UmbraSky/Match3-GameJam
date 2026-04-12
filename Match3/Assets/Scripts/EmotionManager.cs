@@ -1,13 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
+using DG.Tweening;
 
 public class EmotionManager : MonoBehaviour
 {
     public static EmotionManager Instance;
-
+    
     private Dictionary<EmotionType, int> meters = new();
     private Dictionary<EmotionType, int> thresholds = new();
-
     private void Awake()
     {
         Instance = this;
@@ -45,30 +45,68 @@ public class EmotionManager : MonoBehaviour
         return (float)meters[type] / thresholds[type];
     }
 
-    private void Trigger(EmotionType type)
+    private async void Trigger(EmotionType type)
     {
+        var randtile = Board.Instance.GetRandomTile();
+
         switch (type)
         {
             case EmotionType.Anger:
-                Board.Instance.TriggerAnger(Board.Instance.GetRandomTile());
+                EmotionFXManager.Instance.PlayFX(
+                    EmotionType.Anger,
+                    "ANGER! Exploded Area!",
+                    Color.red
+                );
+                randtile = Board.Instance.GetRandomTile();
+                Board.Instance.ShowExplosionPreview(randtile);
+                Board.Instance.TriggerAnger(randtile);
                 break;
 
             case EmotionType.Joy:
-                Board.Instance.TriggerJoy(Board.Instance.GetRandomTile());
+                            EmotionFXManager.Instance.PlayFX(
+                    EmotionType.Joy,
+                    "JOY! Cleared Cross!",
+                    Color.yellow
+                );
+                randtile = Board.Instance.GetRandomTile();
+                Board.Instance.ShowCrossPreview(randtile);
+                Board.Instance.TriggerJoy(randtile);
                 break;
 
             case EmotionType.Fear:
             {
                 int amount = Random.Range(3, 8);
-                _ = Board.Instance.TriggerFearConversion(amount);
+                var tiles = await Board.Instance.TriggerFearConversion(amount);
+                EmotionFXManager.Instance.PlayFX(
+                    EmotionType.Fear,
+                    "FEAR! Anxiety Spreads!",
+                    Color.black
+                );
+                Board.Instance.HighlightTiles(tiles);
                 break;
             }
 
             case EmotionType.Sadness:
+                EmotionFXManager.Instance.PlayFX(
+                    EmotionType.Sadness,
+                    "SADNESS! Drowning in Points!",
+                    Color.blue
+                );
                 ScoreCounter.Instance.EnableMultiplierForSwaps(2f, 5);
                 break;
 
             case EmotionType.Empathy:
+                EmotionFXManager.Instance.PlayFX(
+                    EmotionType.Empathy,
+                    "EMPATHY! Board Cleared!",
+                    Color.green
+                );
+                foreach (var tile in Board.Instance.Tiles)
+                {
+                    tile.icon.transform
+                        .DOScale(1.2f, 0.2f)
+                        .SetLoops(2, LoopType.Yoyo);
+                }
                 Board.Instance.ClearBoard();
                 break;
         }

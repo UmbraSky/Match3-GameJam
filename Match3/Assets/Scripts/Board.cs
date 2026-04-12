@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using DG.Tweening;
+using System.Collections;
 using UnityEngine;
 
 public sealed class Board : MonoBehaviour
@@ -91,7 +92,6 @@ public sealed class Board : MonoBehaviour
             return;
         }
 
-        // prevent double-click same tile
         if (_selection[0] == tile)
         {
             ResetSelection();
@@ -147,6 +147,8 @@ public sealed class Board : MonoBehaviour
         var tile1Item = tile1.Item;
         tile1.Item = tile2.Item;
         tile2.Item = tile1Item;
+
+        ScoreCounter.Instance?.OnSwapPerformed();
     }
 
     private bool CanPop()
@@ -391,7 +393,7 @@ public sealed class Board : MonoBehaviour
         return null;
     }
 
-    private void ShowExplosionPreview(Tile center)
+    public void ShowExplosionPreview(Tile center)
     {
         ClearHighlights();
 
@@ -411,9 +413,11 @@ public sealed class Board : MonoBehaviour
                 }
             }
         }
+
+        StartCoroutine(ClearHighlightsAfterDelay(1.2f));
     }
 
-    private void ShowCrossPreview(Tile center)
+    public void ShowCrossPreview(Tile center)
     {
         ClearHighlights();
 
@@ -432,6 +436,8 @@ public sealed class Board : MonoBehaviour
             h.transform.localPosition = Vector3.zero;
             _highlights.Add(h);
         }
+
+        StartCoroutine(ClearHighlightsAfterDelay(1.2f));
     }
 
     private async Task PopTiles(List<Tile> tiles)
@@ -515,30 +521,26 @@ public sealed class Board : MonoBehaviour
 
         await PopTiles(list);
     }
-    public async Task TriggerFearConversion(int amount)
+    public async Task<List<Tile>> TriggerFearConversion(int amount)
     {
-        var normalTiles = Tiles
-            .Cast<Tile>()
+        List<Tile> changed = new();
+
+        var valid = Tiles.Cast<Tile>()
             .Where(t => t.Item != null && t.Item.type != EmotionType.Calm)
             .ToList();
 
-        if (normalTiles.Count == 0) return;
+        int count = Mathf.Min(amount, valid.Count);
 
-        int conversions = Mathf.Min(amount, normalTiles.Count);
-
-        for (int i = 0; i < conversions; i++)
+        for (int i = 0; i < count; i++)
         {
-            var tile = normalTiles[UnityEngine.Random.Range(0, normalTiles.Count)];
-            normalTiles.Remove(tile);
+            var t = valid[UnityEngine.Random.Range(0, valid.Count)];
+            valid.Remove(t);
 
-            tile.Item = ItemDatabase.Items.First(i => i.type == EmotionType.Fear);
-
-            await tile.icon.transform
-                .DOScale(1.2f, 0.1f)
-                .SetLoops(2, LoopType.Yoyo)
-                .SetUpdate(true)
-                .AsyncWaitForCompletion();
+            t.Item = ItemDatabase.Get(EmotionType.Fear);
+            changed.Add(t);
         }
+
+        return changed;
     }
 
     public void TriggerAnger(Tile center)
@@ -565,5 +567,25 @@ public sealed class Board : MonoBehaviour
     {
         var all = Tiles.Cast<Tile>().ToList();
         return all[UnityEngine.Random.Range(0, all.Count)];
+    }
+    public void HighlightTiles(List<Tile> tiles)
+    {
+        ClearHighlights();
+
+        foreach (var tile in tiles)
+        {
+            var h = Instantiate(highlightPrefab, tile.transform);
+            h.transform.localPosition = Vector3.zero;
+            _highlights.Add(h);
+        }
+
+        // Auto clear after short time
+        StartCoroutine(ClearHighlightsAfterDelay(1.5f));
+    }
+
+    private IEnumerator ClearHighlightsAfterDelay(float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        ClearHighlights();
     }
 }
