@@ -154,7 +154,7 @@ public sealed class Board : MonoBehaviour
 
                 poppedAny = true;
 
-                audioSource.PlayOneShot(collectSound);
+                UIAudioManager.Instance.sfxSource.PlayOneShot(collectSound);
                 ScoreCounter.Instance.Score += tile.Item.value * connectedTiles.Count;
 
                 var deflateSequence = DOTween.Sequence();

@@ -97,3 +97,9 @@ InitTestScene*.unity*
 
 # Auto-generated scenes by play mode tests
 /[Aa]ssets/[Ii]nit[Tt]est[Ss]cene*.unity*
+Match3/Library/PackageCache/com.unity.burst@6bb9aca3ef38/.Runtime/libburst-llvm-19.dylib
+Match3/Temp/FSTimeGet-8c12b2cfb2a1d544a86d6be8fb9da128
+Match3/Temp/UnityLockfile
+Match3/Temp/FSTimeGet-1a12a2304be77b744a559f7fee5e802e
+Match3/Temp/FSTimeGet-46bfd6f29d6047d42b2c1ac38cb4c644
+Match3/Temp/FSTimeGet-8b5a4009862630841a01348c40f536a6
