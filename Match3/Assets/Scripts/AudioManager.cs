@@ -18,6 +18,7 @@ public class AudioManager : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+        EmotionBalanceManager.ResetGameState();
     }
 
     private void Start()

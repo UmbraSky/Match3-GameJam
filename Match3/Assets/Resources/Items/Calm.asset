@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Calm
   m_EditorClassIdentifier: Assembly-CSharp::Item
   value: 3
-  sprite: {fileID: -1540525726676806329, guid: 67ea9c54f80b1424db3f6bad08211122, type: 3}
+  sprite: {fileID: 21300000, guid: 5addfa1c038a50140921c8000d81d111, type: 3}
   type: 5

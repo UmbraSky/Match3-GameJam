@@ -4,6 +4,9 @@
 		<type fullname="Board" preserve="nothing"/>
 		<type fullname="bobcharacter" preserve="nothing"/>
 		<type fullname="ButtonHoverEffect" preserve="nothing"/>
+		<type fullname="EmotionFXManager" preserve="nothing"/>
+		<type fullname="EmotionManager" preserve="nothing"/>
+		<type fullname="EmotionSliderUI" preserve="nothing"/>
 		<type fullname="HighScoreManager" preserve="nothing"/>
 		<type fullname="HighScoreUI" preserve="nothing"/>
 		<type fullname="Item" preserve="nothing"/>

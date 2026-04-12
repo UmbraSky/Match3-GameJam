@@ -85,6 +85,7 @@ public sealed class Board : MonoBehaviour
     public async void Select(Tile tile)
     {
         if (_isSwapping) return;
+        if (EmotionBalanceManager.IsGameOver) return;
 
         if (_selection.Count == 0)
         {
@@ -168,6 +169,7 @@ public sealed class Board : MonoBehaviour
     private async Task Pop()
     {
         bool poppedAny = false;
+        if (EmotionBalanceManager.IsGameOver) return;
 
         for (var y = 0; y < Height; y++)
         {
@@ -188,6 +190,7 @@ public sealed class Board : MonoBehaviour
                 if (item != null && EmotionManager.Instance != null)
                 {
                     EmotionManager.Instance.AddCharge(item.type, connectedTiles.Count);
+                    EmotionBalanceManager.Instance.ApplyBalanceChange(item.type, connectedTiles.Count);
                 }
 
                 AudioManager.Instance.sfxSource.PlayOneShot(collectSound);

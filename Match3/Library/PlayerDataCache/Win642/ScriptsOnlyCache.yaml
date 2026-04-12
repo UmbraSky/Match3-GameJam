@@ -6,6 +6,9 @@ ScriptsOnlyBuild:
     - AudioManager
     - Board
     - ButtonHoverEffect
+    - EmotionFXManager
+    - EmotionManager
+    - EmotionSliderUI
     - HighScoreManager
     - HighScoreUI
     - Item
@@ -157,6 +160,8 @@ ScriptsOnlyBuild:
     - UnityEngine.UI.Toggle
     - UnityEngine.UI.VerticalLayoutGroup
   serializedClasses:
+    Assembly-CSharp:
+    - EmotionPortrait
     DOTween:
     - DG.Tweening.Core.DOTweenSettings/ModulesSetup
     - DG.Tweening.Core.DOTweenSettings/SafeModeOptions
@@ -439,6 +444,12 @@ ScriptsOnlyBuild:
       Script: {fileID: 11500000, guid: af4d1d5adfb3f7e499f9143909223ad9, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: cdf450140a479c840967850b54ac4624, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: b8347b92b1e6ecb4aaf20d5d7643a87b, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: 714986cf4ce18a04cb21cd8cc13eb048, type: 3}
+    - Class: 114
+      Script: {fileID: 11500000, guid: f0b440385c711824dbf9cd285b375a84, type: 3}
     - Class: 114
       Script: {fileID: 11500000, guid: 2e1927aa0683d8244a7727e4387589e8, type: 3}
     - Class: 114
@@ -761,10 +772,22 @@ ScriptsOnlyBuild:
     className: DebugUIHandlerMessageBox
   - hash:
       serializedVersion: 2
+      Hash: dc1346b3c7eb1e1df25b7b2e00323d20
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: AudioManager
+  - hash:
+      serializedVersion: 2
       Hash: ec59bc56f69d3d13d1fc9d3e087fb56d
     assemblyName: Unity.2D.Animation.Runtime
     namespaceName: UnityEngine.U2D.Animation
     className: SkeletonAsset
+  - hash:
+      serializedVersion: 2
+      Hash: b6d86a7bb307c9928a5d4fa3268efde8
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: HighScoreUI
   - hash:
       serializedVersion: 2
       Hash: 68e3a5c8a323832677cd3c3b52846a4c
@@ -1295,6 +1318,12 @@ ScriptsOnlyBuild:
     className: SignalAsset
   - hash:
       serializedVersion: 2
+      Hash: db7824deae6e337441510af2f7d8c00a
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: NameInput
+  - hash:
+      serializedVersion: 2
       Hash: f295412bc00b58b9095a71e9764cc886
     assemblyName: Unity.Timeline
     namespaceName: UnityEngine.Timeline
@@ -1649,6 +1678,12 @@ ScriptsOnlyBuild:
     className: UnityOnInputFieldEndEditMessageListener
   - hash:
       serializedVersion: 2
+      Hash: 4465bb698fc13b0f2522ab3ffd0d8231
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: EmotionFXManager
+  - hash:
+      serializedVersion: 2
       Hash: fd4cc9037d66a0b564a5bf23671a88e7
     assemblyName: Unity.RenderPipelines.Universal.Runtime
     namespaceName: UnityEngine.Rendering.Universal
@@ -1659,6 +1694,24 @@ ScriptsOnlyBuild:
     assemblyName: UnityEngine.UI
     namespaceName: UnityEngine.UI
     className: Scrollbar
+  - hash:
+      serializedVersion: 2
+      Hash: 4d687d71cec14421edc2882e4822c59a
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: HighScoreManager
+  - hash:
+      serializedVersion: 2
+      Hash: 3ca519614acc6fe9d4e28dbd84c923d8
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: ButtonHoverEffect
+  - hash:
+      serializedVersion: 2
+      Hash: 8b2d9a2a95ceff528d0619dbbb7c5757
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: UIAudioManager
   - hash:
       serializedVersion: 2
       Hash: 80aeb876b0e95f6256bbfcbf33e26e84
@@ -1733,6 +1786,12 @@ ScriptsOnlyBuild:
     className: PlayerInputEditor
   - hash:
       serializedVersion: 2
+      Hash: 47b14f266c337bac8f9449bf17b7b49a
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: NameInputUI
+  - hash:
+      serializedVersion: 2
       Hash: 568292fb7ea6c4f7a667e5ff76bc7e85
     assemblyName: Unity.VisualScripting.Core
     namespaceName: Unity.VisualScripting
@@ -1757,6 +1816,12 @@ ScriptsOnlyBuild:
     className: UnityMessageListener
   - hash:
       serializedVersion: 2
+      Hash: 64e55b1b5ca3d68d37da40f52f829452
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: EmotionSliderUI
+  - hash:
+      serializedVersion: 2
       Hash: 6d94138b60a9299798dda96c1ee6725f
     assemblyName: Unity.VisualScripting.Core
     namespaceName: Unity.VisualScripting
@@ -1767,6 +1832,12 @@ ScriptsOnlyBuild:
     assemblyName: Unity.2D.SpriteShape.Runtime
     namespaceName: UnityEngine.U2D
     className: SpriteShapeController
+  - hash:
+      serializedVersion: 2
+      Hash: d25ef610476096bb2eb9414366db2a75
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: OptionsManager
   - hash:
       serializedVersion: 2
       Hash: 1553f209ae0b2d5d3a35685fca55f9c3
@@ -1829,6 +1900,12 @@ ScriptsOnlyBuild:
     className: InputDeviceDebuggerWindow
   - hash:
       serializedVersion: 2
+      Hash: c6efc83414eead06d561a6132b197e29
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: EmotionManager
+  - hash:
+      serializedVersion: 2
       Hash: f73e3a97805e1e671360c632c4565101
     assemblyName: Unity.RenderPipelines.Universal.Runtime
     namespaceName: UnityEngine.Rendering.Universal
@@ -1857,6 +1934,12 @@ ScriptsOnlyBuild:
     assemblyName: Unity.2D.SpriteShape.Runtime
     namespaceName: 
     className: SpriteShapeGeometryCache
+  - hash:
+      serializedVersion: 2
+      Hash: 98e0ff3cf4af630f0bfffbbf51268cb4
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: SceneMusic
   - hash:
       serializedVersion: 2
       Hash: 96e7bcfd2d072992dab64ac44058b930
@@ -2049,6 +2132,12 @@ ScriptsOnlyBuild:
     assemblyName: Unity.VisualScripting.Core
     namespaceName: Unity.VisualScripting
     className: UnityOnMouseDownMessageListener
+  - hash:
+      serializedVersion: 2
+      Hash: 99ae400582ae320784887d5cddeb8431
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: PauseManager
   - hash:
       serializedVersion: 2
       Hash: 7e9cad7f71f9cc52f699bbd2d2a75734
@@ -2357,6 +2446,12 @@ ScriptsOnlyBuild:
     className: TextMeshPro
   - hash:
       serializedVersion: 2
+      Hash: 3bd957d82e5dca521431cd48403cf3df
+    assemblyName: Assembly-CSharp
+    namespaceName: 
+    className: MainMenuManager
+  - hash:
+      serializedVersion: 2
       Hash: 10c17b309bdca62b4d7fbaf113ed4ca0
     assemblyName: UnityEngine.UI
     namespaceName: UnityEngine.UI
@@ -2381,7 +2476,7 @@ ScriptsOnlyBuild:
     className: UnityOnJointBreakMessageListener
   - hash:
       serializedVersion: 2
-      Hash: c97ec1699eeb36d39caeeb488872f19e
+      Hash: a97288e408944bd376a93aa89de705bc
     assemblyName: Assembly-CSharp
     namespaceName: 
     className: Item
@@ -2439,72 +2534,6 @@ ScriptsOnlyBuild:
     assemblyName: DOTween.dll
     namespaceName: DG.Tweening.Core
     className: DOTweenSettings
-  - hash:
-      serializedVersion: 2
-      Hash: 99ae400582ae320784887d5cddeb8431
-    assemblyName: Assembly-CSharp
-    namespaceName: 
-    className: PauseManager
-  - hash:
-      serializedVersion: 2
-      Hash: 3ca519614acc6fe9d4e28dbd84c923d8
-    assemblyName: Assembly-CSharp
-    namespaceName: 
-    className: ButtonHoverEffect
-  - hash:
-      serializedVersion: 2
-      Hash: d25ef610476096bb2eb9414366db2a75
-    assemblyName: Assembly-CSharp
-    namespaceName: 
-    className: OptionsManager
-  - hash:
-      serializedVersion: 2
-      Hash: 8b2d9a2a95ceff528d0619dbbb7c5757
-    assemblyName: Assembly-CSharp
-    namespaceName: 
-    className: UIAudioManager
-  - hash:
-      serializedVersion: 2
-      Hash: 3bd957d82e5dca521431cd48403cf3df
-    assemblyName: Assembly-CSharp
-    namespaceName: 
-    className: MainMenuManager
-  - hash:
-      serializedVersion: 2
-      Hash: dc1346b3c7eb1e1df25b7b2e00323d20
-    assemblyName: Assembly-CSharp
-    namespaceName: 
-    className: AudioManager
-  - hash:
-      serializedVersion: 2
-      Hash: 4d687d71cec14421edc2882e4822c59a
-    assemblyName: Assembly-CSharp
-    namespaceName: 
-    className: HighScoreManager
-  - hash:
-      serializedVersion: 2
-      Hash: db7824deae6e337441510af2f7d8c00a
-    assemblyName: Assembly-CSharp
-    namespaceName: 
-    className: NameInput
-  - hash:
-      serializedVersion: 2
-      Hash: b6d86a7bb307c9928a5d4fa3268efde8
-    assemblyName: Assembly-CSharp
-    namespaceName: 
-    className: HighScoreUI
-  - hash:
-      serializedVersion: 2
-      Hash: 47b14f266c337bac8f9449bf17b7b49a
-    assemblyName: Assembly-CSharp
-    namespaceName: 
-    className: NameInputUI
-  - hash:
-      serializedVersion: 2
-      Hash: 98e0ff3cf4af630f0bfffbbf51268cb4
-    assemblyName: Assembly-CSharp
-    namespaceName: 
-    className: SceneMusic
   platform: 19
   scenePathNames:
   - Assets/Scenes/MainMenu.unity
